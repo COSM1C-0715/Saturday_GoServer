@@ -2,19 +2,19 @@ using UnityEngine;
 
 public class Enemy : Character
 {
-    Rigidbody _Rb = null;
+    Rigidbody _rb = null;
 
-    Transform _Body = null;
+    Transform _body = null;
 
     const float SERCH_RANGE = 10;
 
     protected override void Awake()
     {
-        _Rb = GetComponent<Rigidbody>();
+        _rb = GetComponent<Rigidbody>();
 
         _CharaStatus = GetComponent<CharaStatus>();
 
-        _Body = transform.GetChild(0);
+        _body = transform.GetChild(0);
     }
     void Start()
     {
@@ -32,9 +32,9 @@ public class Enemy : Character
     {
         Character chara = StaticCharacterMove.SerchTarget<Player>(transform.position,SERCH_RANGE);
 
-        if (chara != null&& _Rb != null)
+        if (chara != null&& _rb != null)
         {
-            _Rb.linearVelocity = StaticCharacterMove.AttackDir(chara.transform.position, _Body, _CharaStatus._Speed);
+            _rb.linearVelocity = StaticCharacterMove.AttackDir(chara.transform.position, _body, _CharaStatus._Speed);
         }
     }
 

@@ -5,38 +5,38 @@ public class InputControlManager : MonoBehaviour
 {
     //入力値の取得
     [SerializeField]
-    Vector2 _InputVer = new Vector2();
+    Vector2 _inputVer = new Vector2();
 
     /// <summary>
     /// 外部から入力値を取得するためのプロパティ変数
     /// </summary>
-    public Vector2 GetInputVer => _InputVer;
+    public Vector2 GetInputVer => _inputVer;
 
     //InputAction
-    private InputAction _MoveAction = null;
+    private InputAction _moveAction = null;
 
-    private InputAction _AttackAction = null;
+    private InputAction _attackAction = null;
     //Component取得
-    AttackInput _AttackInput = null;
+    AttackInput _attackInput = null;
     void Awake()
     {
         //InputActionの取得
-        _MoveAction = StaticInputManager.Instance_.GetInputAction(
+        _moveAction = StaticInputManager.Instance_.GetInputAction(
                           MapName.Player, "Move");
-        _AttackAction = StaticInputManager.Instance_.GetInputAction(
+        _attackAction = StaticInputManager.Instance_.GetInputAction(
                           MapName.Player, "Attack");
 
-        _AttackInput = GetComponent<AttackInput>();
+        _attackInput = GetComponent<AttackInput>();
     }
 
     void OnEnable()
     {
-        _AttackAction.performed += _ => _AttackInput.Attack();
+        _attackAction.performed += _ => _attackInput.Attack();
     }
 
     void OnDisable()
     {
-        _AttackAction.performed -= _ => _AttackInput.Attack();
+        _attackAction.performed -= _ => _attackInput.Attack();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -48,9 +48,9 @@ public class InputControlManager : MonoBehaviour
     void Update()
     {
         //移動入力取得
-        if (_MoveAction != null)
+        if (_moveAction != null)
         {
-            _InputVer = _MoveAction.ReadValue<Vector2>();
+            _inputVer = _moveAction.ReadValue<Vector2>();
         }
     }
 }

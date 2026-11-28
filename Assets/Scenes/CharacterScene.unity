@@ -714,7 +714,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7c8ebd8a89819e478a2d0a60263460f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharaStatusUIPos
-  _OffSet: {x: 0, y: 2, z: 0}
+  _offSet: {x: 0, y: 2, z: 0}
 --- !u!1 &587077720
 GameObject:
   m_ObjectHideFlags: 0
@@ -759,11 +759,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c518bd421ae75e548aabbb4c7bac5530, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnManagement
-  _PlayerMask:
+  _playerMask:
     serializedVersion: 2
-    m_Bits: 8
-  _SpawnCount: 5
-  _CheckRadius: 3
+    m_Bits: 0
+  _spawnCount: 0
+  _checkRadius: 1
 --- !u!1 &708214838
 GameObject:
   m_ObjectHideFlags: 0
@@ -1041,6 +1041,7 @@ GameObject:
   - component: {fileID: 961739752}
   - component: {fileID: 961739751}
   - component: {fileID: 961739750}
+  - component: {fileID: 961739754}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1166,6 +1167,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 30, y: 0, z: 0}
+--- !u!114 &961739754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 961739749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f75bc5b78277e1740ab2a3d2fb1b9ffa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraPos
+  _offSet: {x: 0, y: 5, z: -5}
 --- !u!1 &1574935404
 GameObject:
   m_ObjectHideFlags: 0
@@ -1394,7 +1408,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09af9964beb423440b37424a72975845, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputControlManager
-  _InputVer: {x: 0, y: 0}
+  _inputVer: {x: 0, y: 0}
 --- !u!114 &1705594357
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1422,8 +1436,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 885232e0af8c88c4cbefebe3aa95e48e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  _SearchRange: 5
-  _knockBackSpeed: 3
+  _searchRange: 5
+  _knockBackSpeed: 5
 --- !u!1 &1777546251
 GameObject:
   m_ObjectHideFlags: 0
@@ -1678,7 +1692,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1bddf5ca7ccfe74f9eeb5ce878a1be0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManagement
-  _Distance: 5
+  _distance: 1
 --- !u!4 &2002519263
 Transform:
   m_ObjectHideFlags: 0

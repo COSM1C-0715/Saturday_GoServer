@@ -9,33 +9,33 @@ public static class PrefabName
 public class SpawnManagement : MonoBehaviour
 {
     [SerializeField]
-    private LayerMask _PlayerMask;
+    private LayerMask _playerMask;
 
-    private Bullet _BulletPrefab = null;
+    private Bullet _bulletPrefab = null;
 
-    private Enemy _EnemyPrefab = null;
+    private Enemy _enemyPrefab = null;
 
-    private GenericSpawnSystem<Bullet> _Bullets = null;
+    private GenericSpawnSystem<Bullet> _bullets = null;
 
-    private GenericSpawnSystem<Enemy> _Enemies = null;
+    private GenericSpawnSystem<Enemy> _enemies = null;
 
-    public GenericSpawnSystem<Bullet> Bullets => _Bullets;
+    public GenericSpawnSystem<Bullet> Bullets => _bullets;
 
     [SerializeField,Tooltip("ê∂ê¨Ç≥ÇπÇÈêî")]
-    int _SpawnCount = 0;
+    int _spawnCount = 0;
 
-    private int _ActiveEnemyNum = 0;
+    private int _activeEnemyNum = 0;
 
     [SerializeField]
-    float _CheckRadius = 1.0f;
+    float _checkRadius = 1.0f;
 
     private const int TRY_SPAWN_COUNT = 1000;
     void Awake()
     {
-        _BulletPrefab = Resources.Load<Bullet>(PrefabName.BULLET);
-        _EnemyPrefab = Resources.Load<Enemy>(PrefabName.ENEMY);
-        _Bullets = new GenericSpawnSystem<Bullet> (_BulletPrefab,_SpawnCount);
-        _Enemies = new GenericSpawnSystem<Enemy>(_EnemyPrefab, _SpawnCount);
+        _bulletPrefab = Resources.Load<Bullet>(PrefabName.BULLET);
+        _enemyPrefab = Resources.Load<Enemy>(PrefabName.ENEMY);
+        _bullets = new GenericSpawnSystem<Bullet> (_bulletPrefab,_spawnCount);
+        _enemies = new GenericSpawnSystem<Enemy>(_enemyPrefab, _spawnCount);
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -51,11 +51,11 @@ public class SpawnManagement : MonoBehaviour
 
     void AnyOneSpawn()
     {
-        int subSpawnCount  = _Enemies.ObjNum - _ActiveEnemyNum;
+        int subSpawnCount  = _enemies.ObjNum - _activeEnemyNum;
 
         if (subSpawnCount <= 0) return;
 
-        _ActiveEnemyNum = 0;
+        _activeEnemyNum = 0;
 
         for (int i = 0; i < subSpawnCount; i++)
         {
@@ -63,22 +63,22 @@ public class SpawnManagement : MonoBehaviour
 
             Vector3 initPos = InitPos();
 
-            while (count < TRY_SPAWN_COUNT && Physics.CheckSphere(initPos, _CheckRadius, _PlayerMask))
+            while (count < TRY_SPAWN_COUNT && Physics.CheckSphere(initPos, _checkRadius, _playerMask))
             {
                 count++;
                 
                 initPos = InitPos();
             }
 
-            if (Physics.CheckSphere(initPos, _CheckRadius, _PlayerMask)) continue;
+            if (Physics.CheckSphere(initPos, _checkRadius, _playerMask)) continue;
 
-            Enemy obj = _Enemies.Get();
+            Enemy obj = _enemies.Get();
 
             obj.transform.position = initPos;
 
-            obj._Return = _Enemies.Return;
+            obj._Return = _enemies.Return;
 
-            _ActiveEnemyNum++;
+            _activeEnemyNum++;
         }
     }
 

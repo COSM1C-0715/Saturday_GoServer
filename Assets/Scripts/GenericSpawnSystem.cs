@@ -3,32 +3,32 @@ using UnityEngine;
 
 public class GenericSpawnSystem<T> where T : MonoBehaviour
 {
-    T _Prefab;
+    T _prefab;
 
-    Queue<T> _SpawnObj = new Queue<T>();
+    Queue<T> _spawnObj = new Queue<T>();
 
-    public int ObjNum => _SpawnObj.Count;
+    public int ObjNum => _spawnObj.Count;
 
     public GenericSpawnSystem(T prefab,int spawnNum)
     {
         Debug.Log($"[GenericSpawnSystem] å^: {typeof(T).Name} / Prefab: {prefab} / å¬êî: {spawnNum}");
-        _Prefab = prefab;
+        _prefab = prefab;
 
         for(int i = 0;i < spawnNum;i++)
         {
-            T obj = Object.Instantiate(_Prefab);
+            T obj = Object.Instantiate(_prefab);
 
             obj.gameObject.SetActive(false);
 
-            _SpawnObj.Enqueue(obj);
+            _spawnObj.Enqueue(obj);
         }
     }
 
     public T Get()
     {
-        if(_SpawnObj.Count > 0)
+        if(_spawnObj.Count > 0)
         {
-            T obj = _SpawnObj.Dequeue();
+            T obj = _spawnObj.Dequeue();
 
             obj.gameObject.SetActive(true);
 
@@ -36,7 +36,7 @@ public class GenericSpawnSystem<T> where T : MonoBehaviour
         }
         else
         {
-            T obj = Object.Instantiate(_Prefab);
+            T obj = Object.Instantiate(_prefab);
 
             obj.gameObject.SetActive(true);
 
@@ -48,6 +48,6 @@ public class GenericSpawnSystem<T> where T : MonoBehaviour
     {
         obj.gameObject.SetActive(false);
 
-        _SpawnObj.Enqueue(obj);
+        _spawnObj.Enqueue(obj);
     }
 }

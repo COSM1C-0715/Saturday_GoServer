@@ -5,7 +5,7 @@ public class CharaStatusUIPos : MonoBehaviour
     RectTransform rect;
 
     [SerializeField]
-    Vector3 _OffSet = new Vector3(0.0f,2.0f,0.0f);
+    Vector3 _offSet = new Vector3(0.0f,2.0f,0.0f);
 
     public bool IsActive => gameObject.activeSelf;
 
@@ -19,7 +19,7 @@ public class CharaStatusUIPos : MonoBehaviour
     /// <param name="pos">“G‚Ìƒ|ƒWƒVƒ‡ƒ“</param>
     public void UpdateRectTransform(Vector3 pos)
     {
-        Vector3 uiPos = _OffSet + pos;
+        Vector3 uiPos = _offSet + pos;
 
         rect.position = Camera.main.WorldToScreenPoint(uiPos);
     }

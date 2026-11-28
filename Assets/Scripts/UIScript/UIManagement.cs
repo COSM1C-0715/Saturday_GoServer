@@ -4,49 +4,49 @@ using UnityEngine;
 /// </summary>
 public class UIManagement : MonoBehaviour
 {
-    CharaStatusImage[] _Image = new CharaStatusImage[2];
+    CharaStatusImage[] _image = new CharaStatusImage[2];
 
-    CharaStatusText _Text = null;
+    CharaStatusText _text = null;
 
-    CharaStatusUIPos _UIPos = null;
+    CharaStatusUIPos _uiPos = null;
 
-    Player _Player = null;
+    Player _player = null;
 
     [SerializeField]
-    float _Distance = 1.0f;
+    float _distance = 1.0f;
 
     void Awake()
     {
-        _Image[0] = GameObject.Find("PlayerStatusUI").transform.GetChild(1).GetComponent<CharaStatusImage>();
-        _Image[1] = GameObject.Find("EnemyStatus").transform.GetChild(1).GetComponent<CharaStatusImage>();
-        _Text = GameObject.Find("PlayerStatusUI").transform.GetChild(2).GetComponent<CharaStatusText>();
-        _Player = GameObject.Find("Player").transform.GetChild(0).GetComponent<Player>();
-        _UIPos = GameObject.Find("EnemyStatus").GetComponent<CharaStatusUIPos>();
+        _image[0] = GameObject.Find("PlayerStatusUI").transform.GetChild(1).GetComponent<CharaStatusImage>();
+        _image[1] = GameObject.Find("EnemyStatus").transform.GetChild(1).GetComponent<CharaStatusImage>();
+        _text = GameObject.Find("PlayerStatusUI").transform.GetChild(2).GetComponent<CharaStatusText>();
+        _player = GameObject.Find("Player").transform.GetChild(0).GetComponent<Player>();
+        _uiPos = GameObject.Find("EnemyStatus").GetComponent<CharaStatusUIPos>();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if (_Player != null)
+        if (_player != null)
         {
-            _Player.UIEvent = UIUpdate<Player>;
+            _player.UIEvent = UIUpdate<Player>;
         }
-        if (_Image[0] != null && _Text != null)
+        if (_image[0] != null && _text != null)
         {
-            UIUpdate<Player>(_Player.CurrentHp,_Player.MaxHp);
+            UIUpdate<Player>(_player.CurrentHp,_player.MaxHp);
         }
     }
 
     void FixedUpdate()
     {
-        if(_Player.Chara != null)
+        if(_player.Chara != null)
         {
-            _UIPos.UISetActive(true);
-            _UIPos.UpdateRectTransform(_Player.Chara.transform.position);
-            UIUpdate<Enemy>(_Player.Chara.CurrentHp,_Player.Chara.MaxHp);
+            _uiPos.UISetActive(true);
+            _uiPos.UpdateRectTransform(_player.Chara.transform.position);
+            UIUpdate<Enemy>(_player.Chara.CurrentHp,_player.Chara.MaxHp);
         }
         else
         {
-            _UIPos.UISetActive(false);
+            _uiPos.UISetActive(false);
         }
     }
     /// <summary>
@@ -59,12 +59,12 @@ public class UIManagement : MonoBehaviour
     {
         if(typeof(T) == typeof(Player))
         {
-            _Image[0].UpdateHpGauge(current, max);
-            _Text.UpdateHpText(current, max);
+            _image[0].UpdateHpGauge(current, max);
+            _text.UpdateHpText(current, max);
         }
         else if(typeof(T) == typeof(Enemy))
         {
-            _Image[1].UpdateHpGauge(current, max);
+            _image[1].UpdateHpGauge(current, max);
         }
     }
 }

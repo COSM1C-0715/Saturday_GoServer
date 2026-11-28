@@ -4,29 +4,29 @@ using static TimeUtility;
 
 public class Player : Character ,IKnockBack
 {
-    Rigidbody _Rb = null;
+    Rigidbody _rb = null;
 
-    InputControlManager _InputManager = null;
+    InputControlManager _inputManager = null;
 
-    Transform _Body = null;
+    Transform _body = null;
 
-    Character _Chara = null;
+    Character _chara = null;
 
     [SerializeField]
-    float _SearchRange = 5.0f;
+    float _searchRange = 5.0f;
 
     [SerializeField]
     float _knockBackSpeed = 5.0f;
 
-    public Character Chara => _Chara;
-    bool _IsBack = false;
+    public Character Chara => _chara;
+    bool _isBack = false;
 
     protected override void Awake()
     {
-        _InputManager = GetComponent<InputControlManager>();
+        _inputManager = GetComponent<InputControlManager>();
         _CharaStatus = GetComponent<CharaStatus>();
-        _Body = GameObject.Find("Player").transform.GetChild(0);
-        _Rb = GameObject.Find("Player").GetComponent<Rigidbody>();
+        _body = GameObject.Find("Player").transform.GetChild(0);
+        _rb = GameObject.Find("Player").GetComponent<Rigidbody>();
     }
 
     void Start()
@@ -35,10 +35,10 @@ public class Player : Character ,IKnockBack
     }
     void FixedUpdate()
     {
-        _Chara = StaticCharacterMove.SerchTarget<Enemy>(transform.position, _SearchRange);
+        _chara = StaticCharacterMove.SerchTarget<Enemy>(transform.position, _searchRange);
 
-        if (_IsBack) return;
-        Move(_InputManager.GetInputVer);
+        if (_isBack) return;
+        Move(_inputManager.GetInputVer);
     }
 
     void Move(Vector2 input)
@@ -46,14 +46,14 @@ public class Player : Character ,IKnockBack
         //à⁄ìÆ
         var move = CalculateMove(input);
 
-        if(_Rb != null)
+        if(_rb != null)
         {
-            _Rb.linearVelocity = move;
+            _rb.linearVelocity = move;
         }
 
-        if(move != Vector3.zero&& _Body != null)
+        if(move != Vector3.zero&& _body != null)
         {
-            _Body.rotation = CalculateRotation(input);
+            _body.rotation = CalculateRotation(input);
         }
     }
     Vector3 CalculateMove(Vector2 input)
@@ -70,7 +70,7 @@ public class Player : Character ,IKnockBack
         var targetRotation = Quaternion.LookRotation(dir, Vector3.up);
 
         //âÒì]
-        return Quaternion.Slerp(_Body.rotation, targetRotation, _CharaStatus._RotSpeed * GameTime.FixedDeltaTime);
+        return Quaternion.Slerp(_body.rotation, targetRotation, _CharaStatus._RotSpeed * GameTime.FixedDeltaTime);
     }
 
     public void KnockBack(Vector3 pos)
@@ -80,7 +80,7 @@ public class Player : Character ,IKnockBack
 
     IEnumerator BackCoroutine(Vector3 fromPos)
     {
-        _IsBack = true;
+        _isBack = true;
 
         Debug.Log("É_ÉÅÅ[ÉWÇéÛÇØÇΩ");
 
@@ -92,15 +92,15 @@ public class Player : Character ,IKnockBack
 
         Vector3 force = dir * _knockBackSpeed;
 
-        if(_Rb != null)
+        if(_rb != null)
         {
-            _Rb.linearVelocity = Vector3.zero;
+            _rb.linearVelocity = Vector3.zero;
 
-            _Rb.AddForce(force, ForceMode.Impulse);
+            _rb.AddForce(force, ForceMode.Impulse);
         }
 
         yield return new WaitForSeconds(2f);
 
-        _IsBack = false;
+        _isBack = false;
     }
 }

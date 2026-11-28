@@ -6,30 +6,30 @@ using static TimeUtility;
 [RequireComponent(typeof(Rigidbody))]
 public class Bullet : MonoBehaviour
 {
-    Coroutine _HideCoroutine = null;
+    Coroutine _hideCoroutine = null;
 
-    Action<Bullet> _Return;
+    Action<Bullet> _return;
 
-    Rigidbody _Rb;
+    Rigidbody _rb;
 
-    CharaStatus _Status;
+    CharaStatus _status;
 
     const int DAMAGE = 1;//ãÖÇ™ìñÇΩÇ¡ÇΩëŒè€Ç…â¡Ç¶ÇÈÉ_ÉÅÅ[ÉW
 
     [SerializeField]
-    float _ActiveTime = 5f;
+    float _activeTime = 5f;
 
     const float SERCH_RANGE = 10;
     void Awake()
     {
-        _Rb = GetComponent<Rigidbody>();
+        _rb = GetComponent<Rigidbody>();
 
-        _Status = GetComponent<CharaStatus>();
+        _status = GetComponent<CharaStatus>();
     }
 
     void Start()
     {
-        _HideCoroutine = StartCoroutine(DerayHide());
+        _hideCoroutine = StartCoroutine(DerayHide());
     }
 
     void FixedUpdate()
@@ -43,7 +43,7 @@ public class Bullet : MonoBehaviour
 
         if (chara != null)
         {
-            _Rb.linearVelocity = StaticCharacterMove.AttackDir(chara.transform.position, this.transform, _Status._Speed);
+            _rb.linearVelocity = StaticCharacterMove.AttackDir(chara.transform.position, this.transform, _status._Speed);
         }
     }
 
@@ -56,20 +56,20 @@ public class Bullet : MonoBehaviour
 
     public void Attack(Vector3 direction,Action<Bullet> poolReturn)
     {
-        _Return = poolReturn;
+        _return = poolReturn;
 
         transform.forward = direction.normalized;
 
-        var move = direction.normalized * _Status._Speed * GameTime.FixedDeltaTime;
+        var move = direction.normalized * _status._Speed * GameTime.FixedDeltaTime;
 
-        _Rb.linearVelocity = move;
+        _rb.linearVelocity = move;
     }
 
     IEnumerator DerayHide()
     {
-        yield return new WaitForSeconds(_ActiveTime);
+        yield return new WaitForSeconds(_activeTime);
 
-        _Return?.Invoke(this);
+        _return?.Invoke(this);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -81,12 +81,12 @@ public class Bullet : MonoBehaviour
             damage.CurrentHp -= DAMAGE;
         }
 
-        if(_HideCoroutine != null)
+        if(_hideCoroutine != null)
         {
-            StopCoroutine(_HideCoroutine);
-            _HideCoroutine = null;
+            StopCoroutine(_hideCoroutine);
+            _hideCoroutine = null;
         }
 
-        _Return?.Invoke(this);
+        _return?.Invoke(this);
     }
 }
