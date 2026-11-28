@@ -1,31 +1,16 @@
 using UnityEngine;
-using System;
 
-public class Enemy : Character,IDamage
+public class Enemy : Character
 {
-    public Action<float,float> UIEvent;
+    Rigidbody _Rb = null;
 
-    Rigidbody _Rb;
+    Transform _Body = null;
 
     const float SERCH_RANGE = 10;
 
-    Transform _Body;
-
-    public float CurrentHp
-    {
-        get => _CurrentHp;
-
-        set
-        {
-            _CurrentHp = Mathf.Clamp(value, 0.0f, 100.0f);
-
-            UIEvent?.Invoke(_CurrentHp, MaxHp);
-        }
-    }
-
     protected override void Awake()
     {
-        _Rb = GameObject.Find("Enemy").GetComponent<Rigidbody>();
+        _Rb = GetComponent<Rigidbody>();
 
         _CharaStatus = GetComponent<CharaStatus>();
 
@@ -47,9 +32,31 @@ public class Enemy : Character,IDamage
     {
         Character chara = StaticCharacterMove.SerchTarget<Player>(transform.position,SERCH_RANGE);
 
-        if (chara != null)
+        if (chara != null&& _Rb != null)
         {
             _Rb.linearVelocity = StaticCharacterMove.AttackDir(chara.transform.position, _Body, _CharaStatus._Speed);
+        }
+    }
+
+    protected override void OnTriggerEnter(Collider other)
+    {
+        IDamage damage = other.GetComponent<IDamage>();
+
+        IKnockBack knockBack = other.GetComponent<IKnockBack>();
+
+        if (damage != null)
+        {
+            damage.CurrentHp -= DAMAGE;
+        }
+
+        if (knockBack != null)
+        {
+            knockBack.KnockBack(transform.position);
+        }
+
+        if(_CurrentHp <=0)
+        {
+            _Return?.Invoke(this);
         }
     }
 }

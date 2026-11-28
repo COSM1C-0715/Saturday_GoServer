@@ -1,11 +1,29 @@
+using System;
 using UnityEngine;
-public class Character : MonoBehaviour
+[RequireComponent(typeof(CharaStatus))]
+public class Character : MonoBehaviour,IDamage
 {
-    protected CharaStatus _CharaStatus;
+    public Action<Enemy> _Return = null;
+
+    public Action <float,float> UIEvent = null;
+
+    protected CharaStatus _CharaStatus = null;
 
     protected float _CurrentHp;
 
     protected const int DAMAGE = 10;
+
+    public float CurrentHp
+    {
+        get => _CurrentHp;
+
+        set
+        {
+            _CurrentHp = Mathf.Clamp(value, 0.0f, 100.0f);
+
+            UIEvent?.Invoke(_CurrentHp, MaxHp);
+        }
+    }
 
     public float MaxHp => _CharaStatus._MaxHp;
 
@@ -14,7 +32,7 @@ public class Character : MonoBehaviour
         _CharaStatus = GetComponent<CharaStatus>();
     }
 
-    protected void OnTriggerEnter(Collider other)
+    protected virtual void OnTriggerEnter(Collider other)
     {
         IDamage damage = other.GetComponent<IDamage>();
 

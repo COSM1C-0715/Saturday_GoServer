@@ -5,7 +5,7 @@ public class InputControlManager : MonoBehaviour
 {
     //入力値の取得
     [SerializeField]
-    Vector2 _InputVer;
+    Vector2 _InputVer = new Vector2();
 
     /// <summary>
     /// 外部から入力値を取得するためのプロパティ変数
@@ -13,11 +13,11 @@ public class InputControlManager : MonoBehaviour
     public Vector2 GetInputVer => _InputVer;
 
     //InputAction
-    private InputAction _MoveAction;
+    private InputAction _MoveAction = null;
 
-    private InputAction _AttackAction;
+    private InputAction _AttackAction = null;
     //Component取得
-    AttackInput _AttackInput;
+    AttackInput _AttackInput = null;
     void Awake()
     {
         //InputActionの取得
