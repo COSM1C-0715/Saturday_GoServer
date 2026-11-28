@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class CameraPos : MonoBehaviour
 {
@@ -23,6 +24,6 @@ public class CameraPos : MonoBehaviour
     // Update is called once per frame
     void LateUpdate()
     {
-        transform.position = player.transform.position + _offSet;
+        transform.position = _playerPos.position + _offSet;
     }
 }
