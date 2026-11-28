@@ -1,12 +1,13 @@
 using System;
 using UnityEngine;
+[RequireComponent(typeof(CharaStatus))]
 public class Character : MonoBehaviour,IDamage
 {
-    public Action<Enemy> _Return;
+    public Action<Enemy> _Return = null;
 
-    public Action <float,float> UIEvent;
+    public Action <float,float> UIEvent = null;
 
-    protected CharaStatus _CharaStatus;
+    protected CharaStatus _CharaStatus = null;
 
     protected float _CurrentHp;
 

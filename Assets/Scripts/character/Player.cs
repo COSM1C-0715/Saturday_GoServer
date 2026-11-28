@@ -4,13 +4,13 @@ using static TimeUtility;
 
 public class Player : Character ,IKnockBack
 {
-    Rigidbody _Rb;
+    Rigidbody _Rb = null;
 
-    InputControlManager _InputManager;
+    InputControlManager _InputManager = null;
 
-    Transform _Body;
+    Transform _Body = null;
 
-    Character _Chara;
+    Character _Chara = null;
 
     [SerializeField]
     float _SearchRange = 5.0f;

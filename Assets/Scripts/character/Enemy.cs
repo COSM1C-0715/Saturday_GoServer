@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class Enemy : Character
 {
-    Rigidbody _Rb;
+    Rigidbody _Rb = null;
 
-    Transform _Body;
+    Transform _Body = null;
 
     const float SERCH_RANGE = 10;
 
@@ -32,7 +32,7 @@ public class Enemy : Character
     {
         Character chara = StaticCharacterMove.SerchTarget<Player>(transform.position,SERCH_RANGE);
 
-        if (chara != null)
+        if (chara != null&& _Rb != null)
         {
             _Rb.linearVelocity = StaticCharacterMove.AttackDir(chara.transform.position, _Body, _CharaStatus._Speed);
         }

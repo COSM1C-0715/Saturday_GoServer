@@ -11,13 +11,13 @@ public class SpawnManagement : MonoBehaviour
     [SerializeField]
     private LayerMask _PlayerMask;
 
-    private Bullet _BulletPrefab;
+    private Bullet _BulletPrefab = null;
 
-    private Enemy _EnemyPrefab;
+    private Enemy _EnemyPrefab = null;
 
-    private GenericSpawnSystem<Bullet> _Bullets;
+    private GenericSpawnSystem<Bullet> _Bullets = null;
 
-    private GenericSpawnSystem<Enemy> _Enemies;
+    private GenericSpawnSystem<Enemy> _Enemies = null;
 
     public GenericSpawnSystem<Bullet> Bullets => _Bullets;
 
